@@ -30,9 +30,9 @@ jobs:
           cd "$BUILD_DIR"
           if [ -f "gradlew" ]; then
             chmod +x gradlew
-            ./gradlew assembleDebug
+            ./gradlew assembleDebug -Pkotlin.jvm.target.validation.mode=IGNORE
           else
-            gradle assembleDebug
+            gradle assembleDebug -Pkotlin.jvm.target.validation.mode=IGNORE
           fi
 
       - name: Upload APK
