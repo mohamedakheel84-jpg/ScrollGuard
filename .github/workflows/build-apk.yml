@@ -1,4 +1,14 @@
-name: Build Android APK
+name:       - name: Build APK with Gradle
+        run: |
+          BUILD_DIR=$(dirname $(find extracted -name "build.gradle*" | grep -v "/app/" | head -n 1))
+          cd "$BUILD_DIR"
+          if [ -f "gradlew" ]; then
+            chmod +x gradlew
+            ./gradlew assembleDebug
+          else
+            gradle assembleDebug
+          fi
+
 
 on:
   workflow_dispatch:
