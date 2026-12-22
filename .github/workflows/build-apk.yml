@@ -1,14 +1,4 @@
-name:       - name: Build APK with Gradle
-        run: |
-          BUILD_DIR=$(dirname $(find extracted -name "build.gradle*" | grep -v "/app/" | head -n 1))
-          cd "$BUILD_DIR"
-          if [ -f "gradlew" ]; then
-            chmod +x gradlew
-            ./gradlew assembleDebug
-          else
-            gradle assembleDebug
-          fi
-
+name: Build Android APK
 
 on:
   workflow_dispatch:
@@ -36,10 +26,14 @@ jobs:
 
       - name: Build APK with Gradle
         run: |
-          GRADLE_DIR=$(dirname $(find extracted -name "gradlew" | head -n 1))
-          cd "$GRADLE_DIR"
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          BUILD_DIR=$(dirname $(find extracted -name "build.gradle*" | grep -v "/app/" | head -n 1))
+          cd "$BUILD_DIR"
+          if [ -f "gradlew" ]; then
+            chmod +x gradlew
+            ./gradlew assembleDebug
+          else
+            gradle assembleDebug
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
